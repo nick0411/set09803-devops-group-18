@@ -41,6 +41,10 @@ This repository contains a containerized Java 17 reporting application that proc
 * The db service initializes the world database automatically.
 * The app service waits for db health checks before executing queries.
 
+# Reporting Issues
+
+If you encounter any bugs, unexpected database errors or CI/CD pipeline issues, please open an issue using our official [Bug Report Template](https://github.com/nick0411/set09803-devops-group-18/issues/new?assignees=&labels=bug&template=bug_report.md&title=%5BBUG%5D+).
+
 # Project Governance & Methodology
 
 * Code of Conduct: Refer to [Code of Conduct](CODE_OF_CONDUCT.md) for team collaboration rules and conflict resolution policies.
