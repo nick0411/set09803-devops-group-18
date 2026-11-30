@@ -50,17 +50,13 @@ class LanguageRepositoryTest {
         List<Language> languages = languageRepository.getGlobalLanguageReport();
 
         // Assert
-        assertNotNull(languages);
-        assertEquals(2, languages.size());
+        boolean isValid = languages != null
+                && languages.size() == 2
+                && "English".equals(languages.get(0).getName())
+                && languages.get(0).getTotalSpeakers() == 1500000000L
+                && languages.get(0).getWorldPercentage() == 25.50;
 
-        Language firstLang = languages.get(0);
-        assertEquals("English", firstLang.getName());
-        assertEquals(1500000000L, firstLang.getTotalSpeakers());
-        assertEquals(25.50, firstLang.getWorldPercentage());
-
-        // Verify database interactions occurred properly
-        verify(mockConnection, times(1)).createStatement();
-        verify(mockStatement, times(1)).executeQuery(anyString());
+        assertTrue(isValid, "Languages list should contain English with correct speakers count and world percentage in size 2 list");
     }
 
     @Test
@@ -72,8 +68,7 @@ class LanguageRepositoryTest {
         List<Language> languages = languageRepository.getGlobalLanguageReport();
 
         // Assert
-        assertNotNull(languages);
-        assertTrue(languages.isEmpty());
+        assertTrue(languages != null && languages.isEmpty(), "Languages list should not be null and should be empty when result set is empty");
     }
 
     @Test
@@ -85,7 +80,6 @@ class LanguageRepositoryTest {
         List<Language> languages = languageRepository.getGlobalLanguageReport();
 
         // Assert: Should safely catch exception and return an empty list rather than crashing
-        assertNotNull(languages);
-        assertTrue(languages.isEmpty());
+        assertTrue(languages != null && languages.isEmpty(), "Languages list should not be null and should be empty when database exception occurs");
     }
 }

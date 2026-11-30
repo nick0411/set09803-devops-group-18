@@ -11,10 +11,10 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class CityReportTest {
+class CityReportTest {
 
     @Test
-    public void testPrintCityReport() {
+    void testPrintCityReport() {
         List<City> cities = List.of(
                 new City("Yangon", "Myanmar", "Rangoon [Yangon]",
                         3361700),
@@ -37,18 +37,20 @@ public class CityReportTest {
 
         String result = output.toString(StandardCharsets.UTF_8);
 
-        assertTrue(result.contains("Name"));
-        assertTrue(result.contains("Country"));
-        assertTrue(result.contains("District"));
-        assertTrue(result.contains("Population"));
-        assertTrue(result.contains("Yangon"));
-        assertTrue(result.contains("Mandalay"));
-        assertTrue(result.contains("3,361,700"));
-        assertTrue(result.contains("885,300"));
+        boolean isValidReport = result.contains("Name")
+                && result.contains("Country")
+                && result.contains("District")
+                && result.contains("Population")
+                && result.contains("Yangon")
+                && result.contains("Mandalay")
+                && result.contains("3,361,700")
+                && result.contains("885,300");
+
+        assertTrue(isValidReport, "City report output should contain all required headers, data rows for Yangon and Mandalay, and formatted populations");
     }
 
     @Test
-    public void testPrintEmptyCityReport() {
+    void testPrintEmptyCityReport() {
 
         PrintStream originalOut = System.out;
         ByteArrayOutputStream output = new ByteArrayOutputStream();
@@ -65,6 +67,6 @@ public class CityReportTest {
 
         String result = output.toString(StandardCharsets.UTF_8);
 
-        assertTrue(result.contains("No city data available or database connection failed."));
+        assertTrue(result.contains("No city data available or database connection failed."), "Empty report output should display fallback warning message");
     }
 }

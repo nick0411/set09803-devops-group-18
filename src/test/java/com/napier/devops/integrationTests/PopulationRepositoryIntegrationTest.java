@@ -46,10 +46,8 @@ class PopulationRepositoryIntegrationTest {
     void testContinentPopulationReportIntegration() {
         if (con == null) return;
         List<Population> report = new PopulationRepository(con).getContinentPopulationReport();
-        assertNotNull(report);
-        assertFalse(report.isEmpty());
-        boolean foundAsia = report.stream().anyMatch(p -> "Asia".equals(p.getName()));
-        assertTrue(foundAsia);
+        assertTrue(report != null && !report.isEmpty() && report.stream().anyMatch(p -> "Asia".equals(p.getName())),
+                "Continent population report should be valid, non-empty, and contain 'Asia'");
     }
 
     // --- Req 24: Region population breakdown ---
@@ -57,8 +55,7 @@ class PopulationRepositoryIntegrationTest {
     void testRegionPopulationReportIntegration() {
         if (con == null) return;
         List<Population> report = new PopulationRepository(con).getRegionPopulationReport();
-        assertNotNull(report);
-        assertFalse(report.isEmpty());
+        assertFalse(report == null || report.isEmpty(), "Region population report should return non-empty records");
     }
 
     // --- Req 25: Country population breakdown ---
@@ -66,10 +63,8 @@ class PopulationRepositoryIntegrationTest {
     void testCountryPopulationReportIntegration() {
         if (con == null) return;
         List<Population> report = new PopulationRepository(con).getCountryPopulationReport();
-        assertNotNull(report);
-        assertFalse(report.isEmpty());
-        boolean foundMyanmar = report.stream().anyMatch(p -> "Myanmar".equals(p.getName()));
-        assertTrue(foundMyanmar);
+        assertTrue(report != null && !report.isEmpty() && report.stream().anyMatch(p -> "Myanmar".equals(p.getName())),
+                "Country population report should be valid, non-empty, and contain 'Myanmar'");
     }
 
     // --- Req 26: World total population ---
@@ -77,10 +72,8 @@ class PopulationRepositoryIntegrationTest {
     void testWorldTotalPopulationIntegration() {
         if (con == null) return;
         List<Population> report = new PopulationRepository(con).getWorldTotalPopulation();
-        assertNotNull(report);
-        assertEquals(1, report.size());
-        assertEquals("World", report.get(0).getName());
-        assertTrue(report.get(0).getTotalPopulation() > 0);
+        assertTrue(report != null && report.size() == 1 && "World".equals(report.get(0).getName()) && report.get(0).getTotalPopulation() > 0,
+                "World total population should return exactly one 'World' record with a positive population");
     }
 
     // --- Req 27: Continent total population ---
@@ -88,8 +81,7 @@ class PopulationRepositoryIntegrationTest {
     void testContinentTotalPopulationIntegration() {
         if (con == null) return;
         List<Population> report = new PopulationRepository(con).getContinentTotalPopulation();
-        assertNotNull(report);
-        assertFalse(report.isEmpty());
+        assertFalse(report == null || report.isEmpty(), "Continent total population report should return non-empty records");
     }
 
     // --- Req 28: Region total population ---
@@ -97,8 +89,7 @@ class PopulationRepositoryIntegrationTest {
     void testRegionTotalPopulationIntegration() {
         if (con == null) return;
         List<Population> report = new PopulationRepository(con).getRegionTotalPopulation();
-        assertNotNull(report);
-        assertFalse(report.isEmpty());
+        assertFalse(report == null || report.isEmpty(), "Region total population report should return non-empty records");
     }
 
     // --- Req 29: Country total population ---
@@ -106,8 +97,7 @@ class PopulationRepositoryIntegrationTest {
     void testCountryTotalPopulationIntegration() {
         if (con == null) return;
         List<Population> report = new PopulationRepository(con).getCountryTotalPopulation();
-        assertNotNull(report);
-        assertFalse(report.isEmpty());
+        assertFalse(report == null || report.isEmpty(), "Country total population report should return non-empty records");
     }
 
     // --- Req 30: District total population ---
@@ -115,8 +105,7 @@ class PopulationRepositoryIntegrationTest {
     void testDistrictTotalPopulationIntegration() {
         if (con == null) return;
         List<Population> report = new PopulationRepository(con).getDistrictTotalPopulation();
-        assertNotNull(report);
-        assertFalse(report.isEmpty());
+        assertFalse(report == null || report.isEmpty(), "District total population report should return non-empty records");
     }
 
     // --- Req 31: City total population ---
@@ -124,7 +113,6 @@ class PopulationRepositoryIntegrationTest {
     void testCityTotalPopulationIntegration() {
         if (con == null) return;
         List<Population> report = new PopulationRepository(con).getCityTotalPopulation();
-        assertNotNull(report);
-        assertFalse(report.isEmpty());
+        assertFalse(report == null || report.isEmpty(), "City total population report should return non-empty records");
     }
 }

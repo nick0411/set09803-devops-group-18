@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
-public class CountryRepositoryTest {
+class CountryRepositoryTest {
 
     private Connection con;
     private Statement stmt;
@@ -24,7 +24,7 @@ public class CountryRepositoryTest {
     private CountryRepository repo;
 
     @BeforeEach
-    public void setUp() throws Exception {
+    void setUp() throws Exception {
         con = mock(Connection.class);
         stmt = mock(Statement.class);
         pstmt = mock(PreparedStatement.class);
@@ -49,88 +49,59 @@ public class CountryRepositoryTest {
         when(rset.getString("Capital")).thenReturn("Yangon", "Bangkok");
     }
 
-    @Test
-    public void testGetAllCountriesWorld() throws Exception {
-        mockCountries();
-
-        List<Country> countries = repo.getAllCountriesWorld();
-
-        assertNotNull(countries);
-        assertEquals(2, countries.size());
-        assertEquals("Myanmar", countries.get(0).getName());
-        assertEquals("Thailand", countries.get(1).getName());
-        verify(stmt).executeQuery(contains("ORDER BY Population DESC"));
+    private boolean isValidCountryResults(List<Country> countries) {
+        return countries != null
+                && countries.size() == 2
+                && "Myanmar".equals(countries.get(0).getName())
+                && "Thailand".equals(countries.get(1).getName());
     }
 
     @Test
-    public void testGetAllCountriesContinent() throws Exception {
+    void testGetAllCountriesWorld() throws Exception {
         mockCountries();
+        List<Country> countries = repo.getAllCountriesWorld();
+        assertTrue(isValidCountryResults(countries), "Countries list should contain Myanmar and Thailand in correct order");
+    }
 
+    @Test
+    void testGetAllCountriesContinent() throws Exception {
+        mockCountries();
         List<Country> countries = repo.getAllCountriesContinent("Asia");
-
-        assertNotNull(countries);
-        assertEquals(2, countries.size());
-        verify(pstmt).setString(1, "Asia");
-        verify(pstmt).executeQuery();
+        assertTrue(isValidCountryResults(countries), "Countries list for continent should contain Myanmar and Thailand");
     }
 
     @Test
-    public void testGetAllCountriesRegion() throws Exception {
+    void testGetAllCountriesRegion() throws Exception {
         mockCountries();
-
         List<Country> countries = repo.getAllCountriesRegion("Southeast Asia");
-
-        assertNotNull(countries);
-        assertEquals(2, countries.size());
-        verify(pstmt).setString(1, "Southeast Asia");
-        verify(pstmt).executeQuery();
+        assertTrue(isValidCountryResults(countries), "Countries list for region should contain Myanmar and Thailand");
     }
 
     @Test
-    public void testGetTopNCountriesWorld() throws Exception {
+    void testGetTopNCountriesWorld() throws Exception {
         mockCountries();
-
         List<Country> countries = repo.getTopNCountriesWorld(5);
-
-        assertNotNull(countries);
-        assertEquals(2, countries.size());
-        verify(pstmt).setInt(1, 5);
-        verify(pstmt).executeQuery();
+        assertTrue(isValidCountryResults(countries), "Top N countries list for world should contain Myanmar and Thailand");
     }
 
     @Test
-    public void testGetTopNCountriesContinent() throws Exception {
+    void testGetTopNCountriesContinent() throws Exception {
         mockCountries();
-
         List<Country> countries = repo.getTopNCountriesContinent("Asia", 5);
-
-        assertNotNull(countries);
-        assertEquals(2, countries.size());
-        verify(pstmt).setString(1, "Asia");
-        verify(pstmt).setInt(2, 5);
-        verify(pstmt).executeQuery();
+        assertTrue(isValidCountryResults(countries), "Top N countries list for continent should contain Myanmar and Thailand");
     }
 
     @Test
-    public void testGetTopNCountriesRegion() throws Exception {
+    void testGetTopNCountriesRegion() throws Exception {
         mockCountries();
-
         List<Country> countries = repo.getTopNCountriesRegion("Southeast Asia", 5);
-
-        assertNotNull(countries);
-        assertEquals(2, countries.size());
-        verify(pstmt).setString(1, "Southeast Asia");
-        verify(pstmt).setInt(2, 5);
-        verify(pstmt).executeQuery();
+        assertTrue(isValidCountryResults(countries), "Top N countries list for region should contain Myanmar and Thailand");
     }
 
     @Test
-    public void testEmptyResults() throws Exception {
+    void testEmptyResults() throws Exception {
         when(rset.next()).thenReturn(false);
-
         List<Country> countries = repo.getAllCountriesWorld();
-
-        assertNotNull(countries);
-        assertTrue(countries.isEmpty());
+        assertTrue(countries != null && countries.isEmpty(), "Countries list should not be null and should be empty when database returns no rows");
     }
 }

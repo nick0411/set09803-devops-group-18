@@ -43,26 +43,17 @@ class LanguageRepositoryIntegrationTest {
 
     @Test
     void testGetGlobalLanguageReportIntegration() {
-        if (con == null) {
-            System.out.println("Skipping test: No database connection available.");
-            return;
-        }
+        if (con == null) return;
 
         LanguageRepository repo = new LanguageRepository(con);
         List<Language> languages = repo.getGlobalLanguageReport();
 
-        assertNotNull(languages);
-        assertFalse(languages.isEmpty(), "Global language report should return records from the database");
+        boolean isValidReport = languages != null
+                && !languages.isEmpty()
+                && languages.stream().anyMatch(l -> "English".equals(l.getName()))
+                && languages.stream().anyMatch(l -> "Chinese".equals(l.getName()))
+                && languages.stream().allMatch(l -> l.getTotalSpeakers() > 0 && l.getWorldPercentage() > 0.0);
 
-        boolean foundEnglish = languages.stream().anyMatch(l -> "English".equals(l.getName()));
-        assertTrue(foundEnglish, "English should be present in the global language report");
-
-        boolean foundChinese = languages.stream().anyMatch(l -> "Chinese".equals(l.getName()));
-        assertTrue(foundChinese, "Chinese should be present in the global language report");
-
-        for (Language lang : languages) {
-            assertTrue(lang.getTotalSpeakers() > 0, "Total speakers for " + lang.getName() + " should be greater than 0");
-            assertTrue(lang.getWorldPercentage() > 0.0, "World percentage for " + lang.getName() + " should be greater than 0");
-        }
+        assertTrue(isValidReport, "Global language report should be valid, non-empty, include English and Chinese, and have positive speaker counts and percentages");
     }
 }

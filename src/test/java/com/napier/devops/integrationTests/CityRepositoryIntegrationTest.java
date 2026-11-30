@@ -47,43 +47,36 @@ class CityRepositoryIntegrationTest {
     void testGetAllCitiesWorld() {
         if (con == null) return;
         List<City> cities = new CityRepository(con).getAllCitiesWorld();
-        assertNotNull(cities);
-        assertFalse(cities.isEmpty());
+        assertFalse(cities == null || cities.isEmpty(), "World cities report should return non-empty records from the database");
     }
 
     @Test
     void testGetAllCitiesContinent() {
         if (con == null) return;
         List<City> cities = new CityRepository(con).getAllCitiesContinent("Asia");
-        assertNotNull(cities);
-        assertFalse(cities.isEmpty());
+        assertFalse(cities == null || cities.isEmpty(), "Continent cities report should return non-empty records");
     }
 
     @Test
     void testGetAllCitiesRegion() {
         if (con == null) return;
         List<City> cities = new CityRepository(con).getAllCitiesRegion("Southeast Asia");
-        assertNotNull(cities);
-        assertFalse(cities.isEmpty());
+        assertFalse(cities == null || cities.isEmpty(), "Region cities report should return non-empty records");
     }
 
     @Test
     void testGetAllCitiesCountry() {
         if (con == null) return;
         List<City> cities = new CityRepository(con).getAllCitiesCountry("Myanmar");
-        assertNotNull(cities);
-        assertFalse(cities.isEmpty());
-        for (City city : cities) {
-            assertEquals("Myanmar", city.getCountry());
-        }
+        assertTrue(cities != null && !cities.isEmpty() && cities.stream().allMatch(c -> "Myanmar".equals(c.getCountry())),
+                "Country cities report should return non-empty records matching the requested country");
     }
 
     @Test
     void testGetAllCitiesDistrict() {
         if (con == null) return;
         List<City> cities = new CityRepository(con).getAllCitiesDistrict("England");
-        assertNotNull(cities);
-        assertFalse(cities.isEmpty());
+        assertFalse(cities == null || cities.isEmpty(), "District cities report should return non-empty records");
     }
 
     // --- Top N Cities Tests (Req 12 - 16) ---
@@ -93,8 +86,7 @@ class CityRepositoryIntegrationTest {
         if (con == null) return;
         int n = 5;
         List<City> cities = new CityRepository(con).getTopNCitiesWorld(n);
-        assertNotNull(cities);
-        assertEquals(n, cities.size());
+        assertEquals(n, cities != null ? cities.size() : -1, "Should return exactly top N world cities");
     }
 
     @Test
@@ -102,9 +94,7 @@ class CityRepositoryIntegrationTest {
         if (con == null) return;
         int n = 5;
         List<City> cities = new CityRepository(con).getTopNCitiesContinent("Asia", n);
-        assertNotNull(cities);
-        assertTrue(cities.size() <= n);
-        assertFalse(cities.isEmpty());
+        assertTrue(cities != null && !cities.isEmpty() && cities.size() <= n, "Top N continent cities list should be between 1 and N size");
     }
 
     @Test
@@ -112,9 +102,7 @@ class CityRepositoryIntegrationTest {
         if (con == null) return;
         int n = 5;
         List<City> cities = new CityRepository(con).getTopNCitiesRegion("Southeast Asia", n);
-        assertNotNull(cities);
-        assertTrue(cities.size() <= n);
-        assertFalse(cities.isEmpty());
+        assertTrue(cities != null && !cities.isEmpty() && cities.size() <= n, "Top N region cities list should be between 1 and N size");
     }
 
     @Test
@@ -122,11 +110,8 @@ class CityRepositoryIntegrationTest {
         if (con == null) return;
         int n = 3;
         List<City> cities = new CityRepository(con).getTopNCitiesCountry("Myanmar", n);
-        assertNotNull(cities);
-        assertTrue(cities.size() <= n);
-        for (City city : cities) {
-            assertEquals("Myanmar", city.getCountry());
-        }
+        assertTrue(cities != null && !cities.isEmpty() && cities.size() <= n && cities.stream().allMatch(c -> "Myanmar".equals(c.getCountry())),
+                "Top N country cities list should be valid and match requested country");
     }
 
     @Test
@@ -134,7 +119,6 @@ class CityRepositoryIntegrationTest {
         if (con == null) return;
         int n = 2;
         List<City> cities = new CityRepository(con).getTopNCitiesDistrict("England", n);
-        assertNotNull(cities);
-        assertTrue(cities.size() <= n);
+        assertTrue(cities != null && !cities.isEmpty() && cities.size() <= n, "Top N district cities list should be between 1 and N size");
     }
 }

@@ -11,10 +11,10 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class PopulationReportTest {
+class PopulationReportTest {
 
     @Test
-    public void testPrintPopulationReport() {
+    void testPrintPopulationReport() {
         List<Population> populations = List.of(
                 new Population("Asia", 3705025700L, 697604103L, 18.83, 3007421597L, 81.17),
                 new Population("Myanmar", 45611000L, 6203000L, 13.60, 39408000L, 86.40)
@@ -35,19 +35,21 @@ public class PopulationReportTest {
 
         String result = output.toString(StandardCharsets.UTF_8);
 
-        assertTrue(result.contains("Name"));
-        assertTrue(result.contains("Total Population"));
-        assertTrue(result.contains("City Population"));
-        assertTrue(result.contains("Non-City Population"));
-        assertTrue(result.contains("Asia"));
-        assertTrue(result.contains("Myanmar"));
-        assertTrue(result.contains("3,705,025,700"));
-        assertTrue(result.contains("697,604,103 (18.83%)"));
-        assertTrue(result.contains("3,007,421,597 (81.17%)"));
+        boolean isValidReport = result.contains("Name")
+                && result.contains("Total Population")
+                && result.contains("City Population")
+                && result.contains("Non-City Population")
+                && result.contains("Asia")
+                && result.contains("Myanmar")
+                && result.contains("3,705,025,700")
+                && result.contains("697,604,103 (18.83%)")
+                && result.contains("3,007,421,597 (81.17%)");
+
+        assertTrue(isValidReport, "Population report output should contain all required headers, data rows for Asia and Myanmar, total populations, and formatted city/non-city population breakdowns");
     }
 
     @Test
-    public void testPrintEmptyPopulationReport() {
+    void testPrintEmptyPopulationReport() {
         PrintStream originalOut = System.out;
         ByteArrayOutputStream output = new ByteArrayOutputStream();
 
@@ -62,6 +64,6 @@ public class PopulationReportTest {
         }
 
         String result = output.toString(StandardCharsets.UTF_8);
-        assertTrue(result.contains("No population data available or database connection failed."));
+        assertTrue(result.contains("No population data available or database connection failed."), "Empty report output should display fallback warning message");
     }
 }

@@ -11,10 +11,10 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class CapitalCityReportTest {
+class CapitalCityReportTest {
 
     @Test
-    public void testPrintCapitalCityReport() {
+    void testPrintCapitalCityReport() {
         List<CapitalCity> capitals = List.of(
                 new CapitalCity("Managua", "Nicaragua", 1064326L),
                 new CapitalCity("Belmopan", "Belize", 22956L)
@@ -32,20 +32,22 @@ public class CapitalCityReportTest {
 
         String result = output.toString(StandardCharsets.UTF_8);
 
-        assertTrue(result.contains("Name"));
-        assertTrue(result.contains("Country"));
-        assertTrue(result.contains("Population"));
-        assertTrue(result.contains("Managua"));
-        assertTrue(result.contains("Nicaragua"));
-        assertTrue(result.contains("1,064,326"));
-        assertTrue(result.contains("Belmopan"));
-        assertTrue(result.contains("Belize"));
-        assertTrue(result.contains("22,956"));
-        assertTrue(result.contains("Total Number of Capital Cities: 2"));
+        boolean isValidReport = result.contains("Name")
+                && result.contains("Country")
+                && result.contains("Population")
+                && result.contains("Managua")
+                && result.contains("Nicaragua")
+                && result.contains("1,064,326")
+                && result.contains("Belmopan")
+                && result.contains("Belize")
+                && result.contains("22,956")
+                && result.contains("Total Number of Capital Cities: 2");
+
+        assertTrue(isValidReport, "Capital city report output should contain all required headers, data rows for Managua and Belmopan, formatted populations, and correct total count");
     }
 
     @Test
-    public void testPrintEmptyCapitalCityReport() {
+    void testPrintEmptyCapitalCityReport() {
         PrintStream originalOut = System.out;
         ByteArrayOutputStream output = new ByteArrayOutputStream();
 
@@ -57,6 +59,6 @@ public class CapitalCityReportTest {
         }
 
         String result = output.toString(StandardCharsets.UTF_8);
-        assertTrue(result.contains("No capital city data available or database connection failed."));
+        assertTrue(result.contains("No capital city data available or database connection failed."), "Empty report output should display fallback warning message");
     }
 }

@@ -44,16 +44,12 @@ class CapitalCityRepositoryIntegrationTest {
     // --- Requirement 17: All Capital Cities in the World ---
     @Test
     void testGetAllCapitalsWorldIntegration() {
-        if (con == null) {
-            System.out.println("Skipping test: No database connection available.");
-            return;
-        }
+        if (con == null) return;
 
         CapitalCityRepository repo = new CapitalCityRepository(con);
         List<CapitalCity> capitals = repo.getAllCapitalsWorld();
 
-        assertNotNull(capitals);
-        assertFalse(capitals.isEmpty(), "World capital cities report should return rows from the database");
+        assertFalse(capitals == null || capitals.isEmpty(), "World capital cities report should return rows from the database");
     }
 
     // --- Requirement 18: All Capital Cities in a Continent ---
@@ -64,8 +60,7 @@ class CapitalCityRepositoryIntegrationTest {
         CapitalCityRepository repo = new CapitalCityRepository(con);
         List<CapitalCity> capitals = repo.getAllCapitalsContinent("Asia");
 
-        assertNotNull(capitals);
-        assertFalse(capitals.isEmpty(), "Asia capital cities report should return rows");
+        assertFalse(capitals == null || capitals.isEmpty(), "Asia capital cities report should return rows");
     }
 
     // --- Requirement 19: All Capital Cities in a Region ---
@@ -76,8 +71,7 @@ class CapitalCityRepositoryIntegrationTest {
         CapitalCityRepository repo = new CapitalCityRepository(con);
         List<CapitalCity> capitals = repo.getAllCapitalsRegion("Southeast Asia");
 
-        assertNotNull(capitals);
-        assertFalse(capitals.isEmpty(), "Southeast Asia capital cities report should return rows");
+        assertFalse(capitals == null || capitals.isEmpty(), "Southeast Asia capital cities report should return rows");
     }
 
     // --- Requirement 20: Top N Capital Cities in the World ---
@@ -89,8 +83,7 @@ class CapitalCityRepositoryIntegrationTest {
         int n = 5;
         List<CapitalCity> capitals = repo.getTopNCapitalsWorld(n);
 
-        assertNotNull(capitals);
-        assertEquals(n, capitals.size(), "Should return exactly top N capital cities in the world");
+        assertEquals(n, capitals != null ? capitals.size() : -1, "Should return exactly top N capital cities in the world");
     }
 
     // --- Requirement 21: Top N Capital Cities in a Continent ---
@@ -102,9 +95,7 @@ class CapitalCityRepositoryIntegrationTest {
         int n = 3;
         List<CapitalCity> capitals = repo.getTopNCapitalsContinent("Asia", n);
 
-        assertNotNull(capitals);
-        assertTrue(capitals.size() <= n, "Should return at most N capital cities for the continent");
-        assertFalse(capitals.isEmpty());
+        assertTrue(capitals != null && !capitals.isEmpty() && capitals.size() <= n, "Should return between 1 and N capital cities for the continent");
     }
 
     // --- Requirement 22: Top N Capital Cities in a Region ---
@@ -116,8 +107,6 @@ class CapitalCityRepositoryIntegrationTest {
         int n = 3;
         List<CapitalCity> capitals = repo.getTopNCapitalsRegion("Southeast Asia", n);
 
-        assertNotNull(capitals);
-        assertTrue(capitals.size() <= n, "Should return at most N capital cities for the region");
-        assertFalse(capitals.isEmpty());
+        assertTrue(capitals != null && !capitals.isEmpty() && capitals.size() <= n, "Should return between 1 and N capital cities for the region");
     }
 }

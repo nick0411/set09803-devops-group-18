@@ -11,10 +11,10 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class LanguageReportTest {
+class LanguageReportTest {
 
     @Test
-    public void testPrintLanguageReport() {
+    void testPrintLanguageReport() {
         List<Language> languages = List.of(
                 new Language("English", 1500000000L, 25.50),
                 new Language("Chinese", 1200000000L, 20.25)
@@ -35,19 +35,21 @@ public class LanguageReportTest {
 
         String result = output.toString(StandardCharsets.UTF_8);
 
-        assertTrue(result.contains("Language"));
-        assertTrue(result.contains("Total Speakers"));
-        assertTrue(result.contains("World %"));
-        assertTrue(result.contains("English"));
-        assertTrue(result.contains("Chinese"));
-        assertTrue(result.contains("1,500,000,000"));
-        assertTrue(result.contains("1,200,000,000"));
-        assertTrue(result.contains("25.50"));
-        assertTrue(result.contains("20.25"));
+        boolean isValidReport = result.contains("Language")
+                && result.contains("Total Speakers")
+                && result.contains("World %")
+                && result.contains("English")
+                && result.contains("Chinese")
+                && result.contains("1,500,000,000")
+                && result.contains("1,200,000,000")
+                && result.contains("25.50")
+                && result.contains("20.25");
+
+        assertTrue(isValidReport, "Language report output should contain all required headers, data rows for English and Chinese, formatted speaker counts, and world percentages");
     }
 
     @Test
-    public void testPrintEmptyLanguageReport() {
+    void testPrintEmptyLanguageReport() {
         PrintStream originalOut = System.out;
         ByteArrayOutputStream output = new ByteArrayOutputStream();
 
@@ -62,6 +64,6 @@ public class LanguageReportTest {
         }
 
         String result = output.toString(StandardCharsets.UTF_8);
-        assertTrue(result.contains("No language data available"));
+        assertTrue(result.contains("No language data available"), "Empty report output should display fallback warning message");
     }
 }
